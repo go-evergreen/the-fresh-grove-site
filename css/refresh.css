@@ -162,31 +162,18 @@ body.grove-refresh .prod-foot .foot-brand span{color:var(--brass-light)}
 
 /* Home */
 body.page-home .hero{
-  min-height:100svh;
+  min-height:0;
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  justify-content:flex-start;
   background:linear-gradient(168deg,#445a48 0%,#5f7a63 55%,#6f8b73 100%);
   color:var(--linen);
-  padding:calc(var(--header) + 2.4rem) 1.6rem 3.2rem;
+  padding:calc(var(--header) + 2.8rem) 1.6rem 3.6rem;
   position:relative;
   overflow:clip;
 }
-body.page-home .hero-ring{
-  position:absolute;
-  border-radius:50%;
-  pointer-events:none;
-  border:1px solid rgba(207,169,94,.16);
-}
-body.page-home .hero-ring-1{width:min(62vw,720px);height:min(62vw,720px);right:-16vw;top:-18vh}
-body.page-home .hero-ring-2{width:min(42vw,480px);height:min(42vw,480px);right:-2vw;top:8vh;border-color:rgba(207,169,94,.1)}
-body.page-home .hero-inner{max-width:1060px;margin:0 auto;width:100%;position:relative;z-index:2}
-body.page-home .hero-split{
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(200px,.7fr);
-  gap:2rem 3rem;
-  align-items:center;
-}
+body.page-home .hero-inner{max-width:40rem;margin:0 auto;width:100%;position:relative;z-index:2}
+body.page-home .hero-copy{max-width:none}
 body.page-home .hero-eyebrow{
   display:flex;
   align-items:center;
@@ -218,29 +205,13 @@ body.page-home .hero-actions{
   display:flex;
   flex-direction:column;
   gap:.7rem;
-  max-width:34rem;
+  max-width:none;
 }
 body.page-home .hero-actions .btn{
   display:block;
   text-align:center;
   width:100%;
   padding:.95rem 1.4rem;
-}
-body.page-home .hero-still{
-  margin:0;
-  justify-self:end;
-  width:min(100%,320px);
-  aspect-ratio:4/5;
-  overflow:hidden;
-  border-radius:2px;
-  box-shadow:0 22px 48px rgba(20,32,24,.28);
-}
-body.page-home .hero-still img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:42% 54%;
 }
 
 body.page-home .film{padding:.7rem 0 .85rem;overflow:hidden;background:#6f8b73}
@@ -285,21 +256,83 @@ body.page-home .standard-item .label{
 }
 
 body.page-home section{padding:5.5rem 1.6rem}
-body.page-home .story{background:var(--linen);padding-bottom:2rem}
-body.page-home .story-grid{display:grid;grid-template-columns:5fr 6fr;gap:3.5rem;align-items:start}
-body.page-home .story-text p{margin-bottom:1.15rem;max-width:56ch}
+body.page-home .story{background:var(--linen);padding-top:2.2rem;padding-bottom:1.2rem}
+body.page-home .story-card{
+  background:#fff;
+  border:1px solid rgba(179,137,60,.4);
+  border-radius:26px;
+  padding:1.85rem 1.6rem 1.4rem;
+  box-shadow:0 18px 40px rgba(68,90,72,.07);
+}
+body.page-home .story-top{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(16rem,.9fr);
+  gap:1.2rem 2.2rem;
+  align-items:stretch;
+}
+body.page-home .story-side{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1.15rem;
+  padding-top:1.6rem;
+}
+body.page-home .story-text p{margin-bottom:1rem}
 body.page-home .story-text strong{font-weight:500}
+body.page-home .story .section-title{max-width:none}
 body.page-home .pull{
   font-family:"Fraunces",serif;
   font-style:italic;
-  font-size:1.35rem;
+  font-size:clamp(1.3rem,2vw,1.6rem);
   color:var(--pine);
   border-left:2px solid var(--brass);
-  padding:.15rem 0 .15rem 1.2rem;
-  margin:1.6rem 0;
-  line-height:1.4;
+  padding:.1rem 0 .1rem 1rem;
+  margin:0;
+  line-height:1.35;
 }
-body.page-home .timeline{position:relative;padding-left:2rem}
+body.page-home .story-chip{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  width:100%;
+  margin:0;
+  padding:.55rem .55rem .55rem 1rem;
+  border:1px solid var(--brass);
+  border-radius:999px;
+  background:#fff;
+  color:var(--pine);
+  cursor:pointer;
+  font:inherit;
+  text-align:left;
+}
+body.page-home .story-chip > span:nth-child(2){
+  font-family:"Fraunces",serif;
+  font-size:1.15rem;
+  line-height:1.2;
+}
+body.page-home .story-chip-dot{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  background:var(--brass);
+  box-shadow:0 0 0 4px rgba(179,137,60,.28);
+}
+body.page-home .story-chev{
+  width:2.35rem;height:2.35rem;margin-left:auto;flex:none;
+  border:1.5px solid var(--brass);border-radius:50%;
+  position:relative;
+}
+body.page-home .story-chev::after{
+  content:"";
+  position:absolute;left:.78rem;top:.62rem;
+  width:.42rem;height:.42rem;
+  border-right:1.5px solid var(--brass);
+  border-bottom:1.5px solid var(--brass);
+  transform:rotate(45deg);
+}
+body.page-home .story-chip[aria-expanded="true"] .story-chev::after{
+  top:.82rem;
+  transform:rotate(225deg);
+}
+body.page-home .timeline{position:relative;padding-left:2rem;margin-top:1.5rem}
 body.page-home .timeline::before{
   content:"";
   position:absolute;
@@ -314,7 +347,7 @@ body.page-home .tl-item::before{
   left:-2rem;top:.35rem;
   width:13px;height:13px;
   border-radius:50%;
-  background:var(--linen);
+  background:#fff;
   border:2px solid var(--brass);
 }
 body.page-home .tl-item:last-child{margin-bottom:0}
@@ -520,14 +553,13 @@ html.js body.page-home .reveal{opacity:0;transform:translateY(18px);transition:o
 html.js body.page-home .reveal.visible{opacity:1;transform:none}
 
 @media (max-width:800px){
-  body.page-home .hero-split,
-  body.page-home .story-grid,
+  body.page-home .story-top,
   body.page-home .campus-pair,
   body.page-home .opp-split,
   body.page-home .about-grid,
   body.page-home .product-grid{grid-template-columns:1fr}
-  body.page-home .hero{min-height:0;padding-top:calc(var(--header) + 1.6rem)}
-  body.page-home .hero-still{width:100%;max-width:100%;justify-self:stretch;aspect-ratio:16/9}
+  body.page-home .hero{padding-top:calc(var(--header) + 1.6rem);padding-bottom:2.6rem}
+  body.page-home .story-side{padding-top:.2rem}
   body.page-home .standards .container{grid-template-columns:1fr 1fr;gap:0}
   body.page-home .standard-item,
   body.page-home .standard-item:nth-child(n+5){
@@ -538,6 +570,7 @@ html.js body.page-home .reveal.visible{opacity:1;transform:none}
   }
   body.page-home .standard-item:nth-child(1),
   body.page-home .standard-item:nth-child(2){border-top:none}
+  body.page-home .standard-item:last-child{grid-column:1 / -1}
   body.page-home .film-run figure{flex-basis:8.4rem}
   body.page-home section{padding:3.6rem 1.15rem}
   body.grove-refresh.products-page .prod-intro,

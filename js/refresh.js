@@ -17,6 +17,16 @@ document.documentElement.classList.add("js");
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  var timelineBtn = document.getElementById("timelineBtn");
+  var timeline = document.getElementById("timeline");
+  if (timelineBtn && timeline) {
+    timelineBtn.addEventListener("click", function () {
+      var open = timelineBtn.getAttribute("aria-expanded") === "true";
+      timelineBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      timeline.hidden = open;
+    });
+  }
+
   var nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {

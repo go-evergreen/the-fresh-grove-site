@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/grove.css?v=fresh119">
-<link rel="stylesheet" href="css/refresh.css?v=2">
-<script src="js/refresh.js?v=1" defer></script>
+<link rel="stylesheet" href="css/refresh.css?v=5">
+<script src="js/refresh.js?v=2" defer></script>
 </head>
 <body class="grove-refresh page-home">
 
@@ -43,9 +43,7 @@
 </header>
 
 <header class="hero" id="top">
-  <div class="hero-ring hero-ring-1" aria-hidden="true"></div>
-  <div class="hero-ring hero-ring-2" aria-hidden="true"></div>
-  <div class="hero-inner hero-split">
+  <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-eyebrow">Ringana · The Fresh Grove · 2026</div>
       <h1>A family company. <em>Now in America.</em></h1>
@@ -56,9 +54,6 @@
         <a href="business.html" class="btn btn-ghost">How the business works</a>
       </div>
     </div>
-    <figure class="hero-still">
-      <img src="assets/lead/film/fresh-bathroom-lineup.webp" alt="Fresh bottles lined up on a pale bathroom counter" width="800" height="1000">
-    </figure>
   </div>
 </header>
 
@@ -98,16 +93,25 @@
 </div>
 
 <section class="story" id="story">
-  <div class="container story-grid">
-    <div class="story-text reveal">
-      <p class="eyebrow">Why Ringana</p>
-      <h2 class="section-title">A legacy that began with wanting clean products.</h2>
-      <p>In 1996, Andreas Wilfinger and Ulla Wannemacher looked at the ingredient list on a toothpaste their young son brought home, and were stunned by what they found in a product made for children.</p>
-      <p>Instead of accepting it, they built the alternative. Ringana became Austria’s first fresh cosmetics company, on a simple conviction: <strong>what goes on your body and in your body should need no apology.</strong> No artificial preservatives. No mineral oils. No microplastics. No fillers standing in for function.</p>
-      <p class="pull">Three decades later, the founding family still leads the company.</p>
-      <p>Every product is developed, produced, and shipped from Ringana’s own campus. Small batches, made to order, with plant actives at full potency. The expiration date is the proof that nothing artificial is holding them together. The U.S. shop is open. The Fresh Grove is a founding team for this chapter.</p>
-    </div>
-    <div class="timeline reveal" aria-label="Ringana history">
+  <div class="container">
+    <div class="story-card">
+      <div class="story-top">
+        <div class="story-text">
+          <p class="eyebrow">Why Ringana</p>
+          <h2 class="section-title">A legacy that began with wanting clean products.</h2>
+          <p>Most products are built to sit on a shelf for years. These are made in small batches, with shorter shelf lives, so what’s in the bottle is still worth using when it reaches you.</p>
+          <p>Ringana became Austria’s first fresh cosmetics company on a simple conviction: <strong>what goes on your body and in your body should need no apology.</strong></p>
+        </div>
+        <div class="story-side">
+          <p class="pull">Three decades later, the founding family still leads the company.</p>
+          <button type="button" class="story-chip" id="timelineBtn" aria-expanded="false" aria-controls="timeline">
+            <span class="story-chip-dot" aria-hidden="true"></span>
+            <span>How the company started</span>
+            <span class="story-chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="timeline" id="timeline" hidden>
       <div class="tl-item">
         <span class="tl-year">1996</span>
         <h3>The toothpaste moment</h3>
@@ -132,6 +136,7 @@
         <span class="tl-year">Now</span>
         <h3>This team</h3>
         <p>The Fresh Grove is a founding U.S. team. First Seeds is the hub. A person here knows your name.</p>
+      </div>
       </div>
     </div>
   </div>
