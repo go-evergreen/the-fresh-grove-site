@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="/js/partner-link.js"></script>
 <title>The business — The Fresh Grove</title>
-<meta name="description" content="The Fresh Grove is a founding U.S. Ringana team. Frequent zooms, real support, and a private hub — your runway to launch. Come into the grove through October.">
+<meta name="description" content="The Fresh Grove is a founding U.S. Ringana team. The shop is open. Frequent zooms, real support, and First Seeds, the hub we built for this team.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Fresh Grove — a founding Ringana team">
 <meta property="og:description" content="You’re not joining a company. You’re joining a grove. Walk through the hub, then come in.">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://thefreshgrove.team/assets/og-image.jpg?v=2">
-<meta name="theme-color" content="#1c3227">
+<meta name="theme-color" content="#445a48">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -22,23 +22,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/grove.css?v=fresh110">
+<link rel="stylesheet" href="css/grove.css?v=fresh119">
+<link rel="stylesheet" href="css/refresh.css?v=2">
+<script src="js/refresh.js?v=1" defer></script>
 </head>
-<body class="products-page">
+<body class="products-page grove-refresh">
 
 <header class="site-header" id="siteHeader">
   <div class="site-header-inner">
     <a href="home.html" class="site-brand">
-      <img class="site-logo" src="assets/grove-logo.jpg" alt="" width="44" height="44">
       <span class="site-brand-text" id="brandTitle">The Fresh <span>Grove</span></span>
     </a>
     <p class="with-lock-chip" id="withLockChip" hidden></p>
     <nav class="site-nav" aria-label="Primary">
       <a href="home.html" class="nav-page">Home</a>
-      <a href="products.html" class="nav-page">The Products</a>
-      <a href="business.html" class="nav-page nav-current" aria-current="page">The Business</a>
+      <a href="products.html" class="nav-page">Products</a>
+      <a href="business.html" class="nav-page nav-current" aria-current="page">Business</a>
       <a href="https://app.thefreshgrove.team/?signin=1&amp;door=team" class="nav-cta nav-team-signin">Sign in</a>
-      <a href="#connect" class="nav-cta" data-open-connect>Join Us</a>
+      <a href="#connect" class="nav-cta nav-join" data-open-connect>Join us</a>
     </nav>
   </div>
 </header>
@@ -67,12 +68,12 @@
   <div class="container">
     <p class="eyebrow">The business</p>
     <h1 class="section-title">You’re not joining a company.<br>You’re joining <em>a grove.</em></h1>
-    <p class="lede">Walked through it from day one. A founding U.S. team, a private hub, and a person who knows your name. Partner pre-registration is open through October.</p>
+    <p class="lede">Welcome to Ringana. Welcome to The Fresh Grove, our team. And welcome to First Seeds, the hub we built for us. The shop is open, and a person here knows your name.</p>
   </div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Through October · Partner pre-reg</span><span>Oct 20 · Shop opens</span><span>Frequent zooms</span><span>Support &amp; strategy</span><span>Your kind of business</span><span>Live community</span><span>First Seeds hub</span><span>Mentorship on purpose</span>
-      <span>Through October · Partner pre-reg</span><span>Oct 20 · Shop opens</span><span>Frequent zooms</span><span>Support &amp; strategy</span><span>Your kind of business</span><span>Live community</span><span>First Seeds hub</span><span>Mentorship on purpose</span>
+      <span>Shop is open</span><span>Since October 20</span><span>Frequent zooms</span><span>Support &amp; strategy</span><span>Your kind of business</span><span>Live community</span><span>First Seeds hub</span><span>Mentorship on purpose</span>
+      <span>Shop is open</span><span>Since October 20</span><span>Frequent zooms</span><span>Support &amp; strategy</span><span>Your kind of business</span><span>Live community</span><span>First Seeds hub</span><span>Mentorship on purpose</span>
     </div>
   </div>
 </header>
@@ -153,11 +154,19 @@
   </div>
 </section>
 
-<section class="hub" id="hub">
+<section class="hub is-locked" id="hub">
   <div class="hub-stage">
     <div class="hub-copy reveal">
       <p class="eyebrow">The hub</p>
       <h2 class="section-title">Where this team actually lives.</h2>
+      <form class="hub-gate" id="hubGate">
+        <p>The walkthrough is for the team. Enter the password to open it.</p>
+        <label for="hubPass">Password</label>
+        <input id="hubPass" type="password" autocomplete="off" required>
+        <button type="submit">Open</button>
+        <p class="err" id="hubErr" hidden>That password doesn’t open it.</p>
+      </form>
+      <div class="hub-private" id="hubPrivate">
       <div class="app-pair" id="appPair">
         <button type="button" class="app-pick" data-app="seeds" aria-expanded="false" aria-controls="blurbSeeds">
           <img src="assets/apps/first-seeds.png" alt="" width="84" height="84">
@@ -169,12 +178,12 @@
         </button>
       </div>
       <div class="app-blurb" id="blurbSeeds" hidden>
-        <p>First Seeds is this team’s exclusive, custom-built hub — the runway through October, plus the library, calendar, inbox, and client desk that stay after. The phone is a walkthrough — tap around, or tap Next.</p>
+        <p>First Seeds is this team’s hub. Your first 10 days, then the library, calendar, inbox, and client desk. The phone is a walkthrough — tap around, or tap Next.</p>
         <p class="hub-hold">You’re led, guided, and supported from day one. A person who knows your name, zooms you can actually get to, and a live team that stays. You’re not guessing — and you’re not doing this alone.</p>
         <ul class="hub-points">
           <li><strong>A runway, not a scramble.</strong> Your story, first products, your page, then who you’d tell — in that order, so you always know the next quiet step. Peek ahead anytime. When you’re ready, Post Studio, the calendar, and growing a team are already here.</li>
-          <li><strong>Look it up in one place.</strong> Company, products, ingredients, and launch facts — all searchable, so you can find what you need.</li>
-          <li><strong>Dates, drafts, pictures, and videos.</strong> Grove Gatherings and October. A vault of posts. Pictures and videos you can save. Add your own follow-ups.</li>
+          <li><strong>Look it up in one place.</strong> Company, products, ingredients, and the facts — all searchable, so you can find what you need.</li>
+          <li><strong>Dates, drafts, pictures, and videos.</strong> Grove Gatherings, zooms, and your own follow-ups. A vault of posts. Pictures and videos you can save.</li>
           <li><strong>Your page, your inbox.</strong> A lead page that’s yours. Curious names land with you. Leaders check in and send cheers — without a group chat swallowing it.</li>
           <li><strong>Connect directly with your clients.</strong> Their side is The Fresh Shelf. Yours is the Clients tab — names, notes, and a line back to you.</li>
         </ul>
@@ -190,6 +199,7 @@
           <li><strong>Their link, their shelf.</strong> Their person, on a link that’s theirs. The rest of the grove stays with the team.</li>
         </ul>
         <a href="#connect" class="btn btn-brass" data-open-connect>Join the Fresh Grove</a>
+      </div>
       </div>
     </div>
 
@@ -218,18 +228,18 @@
                   <button type="button" class="demo-gear" data-locked aria-label="Settings">⚙️</button>
                 </div>
               </div>
-              <p class="demo-brand-sub">Fresh products. Clear facts. Laying solid roots before launch.</p>
+              <p class="demo-brand-sub">Fresh products. Clear facts. The hub for this team.</p>
             </header>
             <div class="demo-cds">
               <button type="button" class="demo-cd featured" data-locked>
-                <span class="demo-cd-num" id="demoCdPre">—</span>
-                <span class="demo-cd-unit">DAYS</span>
-                <span class="demo-cd-label">Left in October</span>
+                <span class="demo-cd-num" id="demoCdPre">Open</span>
+                <span class="demo-cd-unit"></span>
+                <span class="demo-cd-label">U.S. shop</span>
               </button>
               <button type="button" class="demo-cd" data-locked>
-                <span class="demo-cd-num" id="demoCdLaunch">—</span>
-                <span class="demo-cd-unit">DAYS</span>
-                <span class="demo-cd-label">Products Launch</span>
+                <span class="demo-cd-num" id="demoCdLaunch">Live</span>
+                <span class="demo-cd-unit"></span>
+                <span class="demo-cd-label">The grove</span>
               </button>
             </div>
 
@@ -237,7 +247,7 @@
               <div class="demo-tab on" data-tab="sprout">
                 <p class="demo-eye">Your sprout</p>
                 <h2 class="demo-h1">Watch it grow.</h2>
-                <p class="demo-p">A little structure now — your story, a few people you’d actually want beside you, clear facts — makes the rest of October feel a lot less overwhelming.</p>
+                <p class="demo-p">Your story, a few people you’d actually want beside you, and the facts. One step at a time, so you always know what’s next.</p>
                 <div class="fs-plant-zone">
                   <button type="button" class="fs-plantbox" id="demoPlant" data-locked aria-label="Sprout preview"></button>
                   <div class="fs-plant-meta">
@@ -497,7 +507,7 @@
                 <p class="demo-p demo-blur">Are we excited? Absolutely. Excitement doesn’t replace due diligence. We want everyone here equipped to decide with clarity — not pressure.</p>
                 <div class="demo-callout" data-locked>
                   <div class="demo-live-tag">Please remember</div>
-                  <p class="demo-blur">We’re building something new in the U.S. Some details may shift as we get closer to launch. What’s below is current guidance — not a guarantee.</p>
+                  <p class="demo-blur">The U.S. shop is open. Some details can still shift. What’s below is current guidance — not a guarantee.</p>
                 </div>
                 <button type="button" class="demo-search" data-locked>Search Learn — products, facts, FAQs, quiz…</button>
                 <button type="button" class="demo-leader-btn" data-locked>
@@ -761,8 +771,8 @@
 
 <div class="marquee marquee-linen" aria-hidden="true">
   <div class="marquee-track reverse">
-    <span>Frequent zooms</span><span>Support that answers</span><span>Strategy for your pace</span><span>Products, team, or both</span><span>A hub, not a group chat</span><span>Open through October</span>
-    <span>Frequent zooms</span><span>Support that answers</span><span>Strategy for your pace</span><span>Products, team, or both</span><span>A hub, not a group chat</span><span>Open through October</span>
+    <span>Frequent zooms</span><span>Support that answers</span><span>Strategy for your pace</span><span>Products, team, or both</span><span>A hub, not a group chat</span><span>Shop is open</span>
+    <span>Frequent zooms</span><span>Support that answers</span><span>Strategy for your pace</span><span>Products, team, or both</span><span>A hub, not a group chat</span><span>Shop is open</span>
   </div>
 </div>
 
@@ -802,7 +812,7 @@
           <aside class="about-stamp" style="--rot:-1.1deg">
             <em>Founding</em>
             <b>U.S. team</b>
-            <p>First American chapter. The door is open through October.</p>
+            <p>First American chapter. The shop is open, and the grove is growing.</p>
           </aside>
           <aside class="about-stamp" style="--rot:2deg">
             <em>However</em>
@@ -834,7 +844,7 @@
         <div class="faq-group" data-faq-group="company" hidden>
           <details name="faq-company">
             <summary>What is Ringana?</summary>
-            <p>An Austrian family company — skincare and supplements made fresh, toxin free, with an expiration date like food. Thirty years in. Now coming to America. Independent partners share the products; nobody here is Ringana corporate.</p>
+            <p>An Austrian family company — skincare and supplements made fresh, toxin free, with an expiration date like food. Thirty years in. Now in America. Independent partners share the products; nobody here is Ringana corporate.</p>
           </details>
           <details name="faq-company">
             <summary>Is this an MLM / pyramid thing?</summary>
@@ -875,7 +885,7 @@
           </details>
           <details name="faq-grove">
             <summary>What is First Seeds?</summary>
-            <p>The private hub for this team: your sprout (the path to launch), Learn (facts you can stand behind), the calendar — posts, pictures, and videos — your own lead inbox, Clients, and the live grove up top. The phone on this page is a walkthrough. The real rooms stay inside the team.</p>
+            <p>The private hub for this team. Your first 10 days, then the daily rhythm: Learn, the calendar, your lead inbox, Clients, and the live grove up top. The phone on this page opens with the team password. The real rooms stay inside the team.</p>
           </details>
           <details name="faq-grove">
             <summary>What’s The Fresh Shelf?</summary>
@@ -899,20 +909,20 @@
         </button>
         <div class="faq-group" data-faq-group="start" hidden>
           <details name="faq-start">
-            <summary>When does the U.S. launch?</summary>
-            <p>Partner pre-registration is open through October 31, 2026. The shop opens October 20, for partners and customers. People who write us hear the exact ordering details from their person on the team.</p>
+            <summary>Is the U.S. shop open?</summary>
+            <p>Yes. It opened October 20, 2026, for partners and customers. If someone on the team sent you, tell us who. They’ll walk you through what’s next.</p>
           </details>
           <details name="faq-start">
             <summary>What does it cost to start?</summary>
-            <p>Official U.S. enrollment details land at launch. We’ll share them the moment they’re public. There is no inventory to buy, and no monthly fee after that. You can run this for $0 a month.</p>
+            <p>There’s no inventory to buy, and no monthly fee to stay active. Your person on the team walks you through current enrollment. You can run this for $0 a month after that.</p>
           </details>
           <details name="faq-start">
             <summary>What if I just want the products?</summary>
-            <p>Perfect. Come in, pick “here for the products,” and your person follows up with launch timing. No requirement to share once you reach out.</p>
+            <p>Perfect. Come in, pick “here for the products,” and your person follows up with the shop. No requirement to share once you reach out.</p>
           </details>
           <details name="faq-start">
             <summary>What happens after I leave a note?</summary>
-            <p>A real person from the grove follows up — launch timing, honest product notes, and a next step that matches where you actually are. No spam list. No script that ignores what you told us.</p>
+            <p>A real person from the grove follows up — the shop, honest product notes, and a next step that matches where you actually are. No spam list. No script that ignores what you told us.</p>
           </details>
         </div>
       </div>
@@ -1006,7 +1016,7 @@
           <p class="form-msg" id="formMsg" role="status"></p>
         </form>
         <p class="letter-sign">The Fresh Grove</p>
-        <p class="modal-fine">No spam. Launch notes, a real human in your corner, and a way in through October.</p>
+        <p class="modal-fine">No spam. A real human in your corner, and a next step that matches what you asked.</p>
       </div>
       <div class="thanks-card" id="connectThanks">
         <h3>We got your note.</h3>
@@ -1042,7 +1052,7 @@
     </a>
   </div>
   <p class="foot-signin"><a href="https://app.thefreshgrove.team/?signin=1&amp;door=team">Already on the team? Sign in</a></p>
-  <p class="foot-legal">Independent partner page — not an official Ringana corporate website.</p>
+  <p class="foot-legal">The Fresh Grove is a team of independent Ringana partners. This is a team page and is not an official Ringana corporate website.</p>
   <p class="foot-copy">&copy; 2026 The Fresh Grove. All rights reserved. No copying, scraping, cloning, or redistribution of this site, interface, artwork, or plant.</p>
 </footer>
 
@@ -1091,12 +1101,37 @@ if (window.caches) {
     var which = btn.getAttribute("data-app");
     show(open === which ? "" : which);
   });
+  var gate = document.getElementById("hubGate");
+  function unlockHub() {
+    if (hub) hub.classList.remove("is-locked");
+    try { sessionStorage.setItem("groveHubOpen", "1"); } catch (e) {}
+    var seedsBtn = pair && pair.querySelector('[data-app="seeds"]');
+    if (seedsBtn && open !== "seeds") seedsBtn.click();
+  }
+  if (gate) {
+    gate.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("hubPass");
+      var err = document.getElementById("hubErr");
+      var val = String(input && input.value || "").trim().toLowerCase();
+      if (val !== "thefreshgrove") {
+        if (err) err.hidden = false;
+        if (input) input.focus();
+        return;
+      }
+      if (err) err.hidden = true;
+      unlockHub();
+    });
+  }
+  try {
+    if (sessionStorage.getItem("groveHubOpen") === "1") unlockHub();
+  } catch (e) {}
   if ("IntersectionObserver" in window) {
     var seen = false;
     var io = new IntersectionObserver(function (entries) {
       if (seen || !entries.some(function (en) { return en.isIntersecting; })) return;
       seen = true;
-      if (!open) show("seeds");
+      if (!open && !hub.classList.contains("is-locked")) show("seeds");
       io.disconnect();
     }, { threshold: 0.45 });
     io.observe(pair);
@@ -1108,6 +1143,6 @@ if (window.caches) {
 <script src="js/plant.js?v=fresh86"></script>
 <script src="js/grove.js?v=fresh109"></script>
 <script src="js/motion.js?v=fresh114"></script>
-<script src="js/demo.js?v=fresh111"></script>
+<script src="js/demo.js?v=fresh112"></script>
 </body>
 </html>

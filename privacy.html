@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Work+Sans:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/grove.css?v=fresh109">
+<link rel="stylesheet" href="css/refresh.css?v=2">
+<script src="js/refresh.js?v=1" defer></script>
 <script>
 try {
   var w = new URLSearchParams(location.search).get("with") || "";
@@ -19,26 +21,25 @@ try {
 } catch (e) {}
 </script>
 </head>
-<body class="products-page">
-<header class="site-header">
+<body class="products-page grove-refresh">
+<header class="site-header" id="siteHeader">
   <div class="site-header-inner">
     <a href="home.html" class="site-brand">
-      <img class="site-logo" src="assets/grove-logo.jpg" alt="" width="44" height="44">
       <span class="site-brand-text" id="brandTitle">The Fresh <span>Grove</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="home.html" class="nav-page">Home</a>
-      <a href="products.html" class="nav-page">The Products</a>
-      <a href="business.html" class="nav-page">The Business</a>
+      <a href="products.html" class="nav-page">Products</a>
+      <a href="business.html" class="nav-page">Business</a>
       <a href="https://app.thefreshgrove.team/?signin=1&amp;door=team" class="nav-cta nav-team-signin">Sign in</a>
-      <a href="business.html#connect" class="nav-cta">Join Us</a>
+      <a href="business.html#connect" class="nav-cta nav-join">Join us</a>
     </nav>
   </div>
 </header>
 <main class="legal-page">
   <h1>Privacy Policy</h1>
   <p class="legal-kicker">Last updated September 24, 2026</p>
-  <p>The Fresh Grove is a team of independent Ringana Fresh Partners (pending U.S. launch). This is a team page. It is not an official Ringana corporate website.</p>
+  <p>The Fresh Grove is a team of independent Ringana partners. This is a team page. It is not an official Ringana corporate website.</p>
   <h2>What this site collects</h2>
   <p>If you write to us, the note may include your name, how to reach you, and whether you are here for the products, the business, or both. If you arrived from a partner’s link, that partner’s name is attached so the note reaches them.</p>
   <p>The site may also receive technical data browsers send automatically — for example IP address, browser type, and the page you came from — when the host logs the request.</p>
@@ -73,7 +74,7 @@ try {
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7.2 12 13l8-5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
-  <p class="foot-legal">The Fresh Grove is a team of independent Ringana Fresh Partners (pending U.S. launch). This is a team page and is not an official Ringana corporate website. These statements have not been evaluated by the Food and Drug Administration. Products are not intended to diagnose, treat, cure, or prevent any disease.</p>
+  <p class="foot-legal">The Fresh Grove is a team of independent Ringana partners. This is a team page and is not an official Ringana corporate website. These statements have not been evaluated by the Food and Drug Administration. Products are not intended to diagnose, treat, cure, or prevent any disease.</p>
   <p class="foot-copy">&copy; 2026 The Fresh Grove. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
 </footer>
 <script>
