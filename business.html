@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/grove.css?v=fresh119">
-<link rel="stylesheet" href="css/refresh.css?v=5">
+<link rel="stylesheet" href="css/refresh.css?v=6">
 <script src="js/refresh.js?v=1" defer></script>
 </head>
 <body class="products-page grove-refresh">
@@ -166,7 +166,7 @@
         <button type="submit">Open</button>
         <p class="err" id="hubErr" hidden>That password doesn’t open it.</p>
       </form>
-      <div class="hub-private" id="hubPrivate">
+      <div class="hub-private" id="hubPrivate" hidden>
       <div class="app-pair" id="appPair">
         <button type="button" class="app-pick" data-app="seeds" aria-expanded="false" aria-controls="blurbSeeds">
           <img src="assets/apps/first-seeds.png" alt="" width="84" height="84">
@@ -203,7 +203,7 @@
       </div>
     </div>
 
-    <div class="phone-dock" id="phoneDock" aria-label="First Seeds hub">
+    <div class="phone-dock" id="phoneDock" aria-label="First Seeds hub" hidden>
       <div class="phone-wrap">
         <div class="phone-glow" aria-hidden="true"></div>
         <p class="phone-hint">Tap around — or tap Next</p>
@@ -1104,6 +1104,9 @@ if (window.caches) {
   var gate = document.getElementById("hubGate");
   function unlockHub() {
     if (hub) hub.classList.remove("is-locked");
+    var priv = document.getElementById("hubPrivate");
+    if (priv) priv.hidden = false;
+    if (phone) phone.hidden = false;
     try { sessionStorage.setItem("groveHubOpen", "1"); } catch (e) {}
     var seedsBtn = pair && pair.querySelector('[data-app="seeds"]');
     if (seedsBtn && open !== "seeds") seedsBtn.click();
