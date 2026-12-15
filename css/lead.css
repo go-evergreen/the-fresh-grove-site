@@ -20,16 +20,13 @@
   --radius: 2px;
   --serif: "Fraunces", Georgia, serif;
   --sans: "Work Sans", sans-serif;
-  --header-h: 8.4rem;
+  --header-h: 7.4rem;
   --card: #fffcf8;
   --card-line: #e0d0aa;
   --gold: #e0b15a;
   --film: #6f8b73;
   --card-radius: 18px;
 }
-html.is-customer { --header-h: 7.4rem; }
-html.is-customer .offer-bar { display: none; }
-
 body[data-look="brown"] {
   --pine: #3a261c;
   --pine-deep: #2a1b14;
@@ -168,44 +165,6 @@ section { padding: 5.5rem 0; }
   transition: box-shadow 0.35s ease;
 }
 .site-header.is-scrolled { padding: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
-.offer-bar {
-  display: block;
-  overflow: hidden;
-  width: 100%;
-  background: var(--linen);
-  color: var(--pine-deep);
-  text-decoration: none;
-  padding: 0.52rem 0;
-  line-height: 1.2;
-}
-.offer-track {
-  display: flex;
-  width: max-content;
-  animation: offer-scroll 48s linear infinite;
-}
-.offer-bar:hover .offer-track { animation-play-state: paused; }
-.offer-group {
-  display: flex;
-  align-items: baseline;
-  gap: 2.6rem;
-  padding-right: 2.6rem;
-  flex: none;
-}
-.offer-copy { font-size: 0.86rem; letter-spacing: 0.01em; white-space: nowrap; }
-.offer-copy b {
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--brass);
-}
-.offer-copy .offer-free { font-size: 0.9rem; }
-.offer-copy .for-narrow { display: none; }
-.offer-hook { display: inline; }
-@keyframes offer-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 .site-header-inner {
   width: min(1180px, 100%);
   margin: 0 auto;
@@ -977,11 +936,7 @@ footer { background: var(--pine-deep); color: var(--linen); padding: 2.6rem 1.4r
   .shop-code small::before { margin-right: 0.35em; }
   .film-run { animation-duration: 96s; }
   .film-run figure { flex-basis: 8.4rem; height: 8.4rem; }
-  .offer-copy { font-size: 0.62rem; }
-  .offer-copy b { font-size: 0.54rem; }
-  .offer-copy .offer-free { font-size: 0.66rem; }
-  :root { --header-h: 11.2rem; }
-  html.is-customer { --header-h: 8.8rem; }
+  :root { --header-h: 8.8rem; }
 }
 .quiz-prompt {
   position: fixed;
@@ -1049,13 +1004,9 @@ footer { background: var(--pine-deep); color: var(--linen); padding: 2.6rem 1.4r
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-run, .carousel-track, .offer-track, .tay-seal, .tay-track, .tay-quiz,
+  .film-run, .carousel-track, .tay-seal, .tay-track, .tay-quiz,
   #homeTaylor .tay-lines-card .section-title::after { animation: none; transition: none; }
   #homeTaylor .tay-lines-card .section-title::after { left: 0; width: 42%; }
-  .offer-track { width: 100%; justify-content: center; }
-  .offer-group[aria-hidden="true"] { display: none; }
-  .offer-group { width: 100%; justify-content: center; padding-right: 0; }
-  .offer-copy:not(:first-child) { display: none; }
 }
 .date-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.7rem; margin: 1.2rem 0 1rem; }
 .date-row figure { margin: 0; text-align: center; }
