@@ -696,7 +696,7 @@ html.is-inapp .site-nav{flex-wrap:nowrap;}
 </style>
 <link rel="stylesheet" href="site-extra.css?v=37">
 <script src="grove-nav.js?v=2" defer></script>
-<link rel="stylesheet" href="why-now.css?v=14">
+<link rel="stylesheet" href="why-now.css?v=15">
 </head>
 <body>
 
@@ -779,11 +779,20 @@ html.is-inapp .site-nav{flex-wrap:nowrap;}
           <p class="target-rate" id="targetRate">19%</p>
         </div>
         <p class="target-need" id="targetNeed">110 direct volume</p>
-        <label class="target-slider">
-          <span>Drag across the ten targets</span>
-          <input type="range" id="targetRange" min="1" max="10" value="1" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" aria-label="Target level">
-        </label>
-        <div class="target-ticks" aria-hidden="true"><span>1</span><span>5</span><span>10</span></div>
+        <p class="target-slider-label" id="targetSliderLabel">Drag across the ten targets</p>
+        <div class="target-bar" id="targetBar" role="slider" tabindex="0" aria-labelledby="targetSliderLabel" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+          <button type="button" data-target="1">1</button>
+          <button type="button" data-target="2">2</button>
+          <button type="button" data-target="3">3</button>
+          <button type="button" data-target="4">4</button>
+          <button type="button" data-target="5">5</button>
+          <button type="button" data-target="6">6</button>
+          <button type="button" data-target="7">7</button>
+          <button type="button" data-target="8">8</button>
+          <button type="button" data-target="9">9</button>
+          <button type="button" data-target="10">10</button>
+        </div>
+        <input class="target-range-native" type="range" id="targetRange" min="1" max="10" value="1" tabindex="-1" aria-hidden="true">
       </div>
       <p class="why-fine">TT-1 is team volume with the strongest team removed, for qualification only. TT-2 removes two. TT-3 removes three. Removed for qualification is not the same as unpaid.</p>
 
@@ -979,6 +988,59 @@ window.FS_SITE_LEAD={slug:"kelly-amorose",root:"#kit-form-modal"};
 (function(){function go(){try{window.FSSiteLead&&window.FSSiteLead.watch(window.FS_SITE_LEAD)}catch(e){}}if(window.FSSiteLead){go();return;}var s=document.createElement('script');s.src='site-lead-bridge.js?v=5';s.async=true;s.onload=go;s.onerror=function(){};document.head.appendChild(s);})();
 /* CLIENT:END js-optin */
 
+</script>
+
+<script>
+(function () {
+  var range = document.getElementById("targetRange");
+  var bar = document.getElementById("targetBar");
+  if (!range || !bar) return;
+  var drag = false;
+  function valueFromX(x) {
+    var rect = bar.getBoundingClientRect();
+    var ratio = (x - rect.left) / Math.max(rect.width, 1);
+    if (ratio < 0) ratio = 0;
+    if (ratio > 0.999) ratio = 0.999;
+    return Math.floor(ratio * 10) + 1;
+  }
+  function paint() {
+    var n = parseInt(range.value, 10) || 1;
+    var steps = bar.querySelectorAll("[data-target]");
+    for (var i = 0; i < steps.length; i++) {
+      var step = Number(steps[i].getAttribute("data-target"));
+      steps[i].classList.toggle("on", step <= n);
+      steps[i].classList.toggle("current", step === n);
+    }
+    bar.setAttribute("aria-valuenow", String(n));
+  }
+  function setValue(n) {
+    n = Math.max(1, Math.min(10, Number(n) || 1));
+    if (String(range.value) !== String(n)) range.value = String(n);
+    range.dispatchEvent(new Event("input", { bubbles: true }));
+    paint();
+  }
+  bar.addEventListener("pointerdown", function (e) {
+    drag = true;
+    var step = e.target.closest("[data-target]");
+    setValue(step ? step.getAttribute("data-target") : valueFromX(e.clientX));
+    try { if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  bar.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    setValue(valueFromX(e.clientX));
+  });
+  function endDrag() { drag = false; }
+  bar.addEventListener("pointerup", endDrag);
+  bar.addEventListener("pointercancel", endDrag);
+  bar.addEventListener("keydown", function (e) {
+    var n = parseInt(range.value, 10) || 1;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setValue(n + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setValue(n - 1); e.preventDefault(); }
+  });
+  range.addEventListener("input", paint);
+  paint();
+})();
 </script>
 <script>
 (function(){

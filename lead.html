@@ -77,7 +77,7 @@ try { if (window.top !== window.self) window.top.location.replace(window.locatio
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Nunito+Sans:wght@400;600&family=Nunito:wght@400;600&family=Source+Sans+3:wght@400;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/lead.css?v=b7e4c91a20">
+<link rel="stylesheet" href="css/lead.css?v=d3b18f4c02">
 </head>
 <body data-look="grove" data-fonts="fraunces" data-corners="sharp">
   <div class="local-bar" id="localBar" hidden></div>
@@ -1204,7 +1204,7 @@ try { if (window.top !== window.self) window.top.location.replace(window.locatio
         <div class="container">
           <p class="eyebrow">The plan</p>
           <h2 class="section-title">Four kinds of volume.</h2>
-          <div class="rule-grid">
+          <div class="rule-grid pay-volumes">
             <article><h3>Personal</h3><p>What you buy.</p></article>
             <article><h3>Customer</h3><p>What your customers buy. Your own orders are not in this.</p></article>
             <article><h3>Direct</h3><p>Personal plus customer. Your own rate applies here.</p></article>
@@ -1220,12 +1220,25 @@ try { if (window.top !== window.self) window.top.location.replace(window.locatio
           <h2 class="section-title" id="targets" style="margin-top:2.4rem">What each Target takes.</h2>
           <p class="lede">Set fresh every month. A Target can be reached on volume alone. Partner counts belong to the Start Bonus, not to rank.</p>
           <div class="target-stage">
-            <p class="target-kicker">Target <b id="targetNum">1</b></p>
-            <p class="target-rate" id="targetRate">19%</p>
+            <div class="target-top">
+              <p class="target-kicker">Target <b id="targetNum">1</b></p>
+              <p class="target-rate" id="targetRate">19%</p>
+            </div>
             <p class="target-need" id="targetNeed">110 direct volume</p>
-            <label class="target-slider">Drag across the ten targets
-              <input type="range" id="targetRange" min="1" max="10" value="1" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" aria-label="Target level">
-            </label>
+            <p class="target-slider-label" id="targetSliderLabel">Drag across the ten targets</p>
+            <div class="target-bar" id="targetBar" role="slider" tabindex="0" aria-labelledby="targetSliderLabel" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+              <button type="button" data-target="1">1</button>
+              <button type="button" data-target="2">2</button>
+              <button type="button" data-target="3">3</button>
+              <button type="button" data-target="4">4</button>
+              <button type="button" data-target="5">5</button>
+              <button type="button" data-target="6">6</button>
+              <button type="button" data-target="7">7</button>
+              <button type="button" data-target="8">8</button>
+              <button type="button" data-target="9">9</button>
+              <button type="button" data-target="10">10</button>
+            </div>
+            <input class="target-range-native" type="range" id="targetRange" min="1" max="10" value="1" tabindex="-1" aria-hidden="true">
           </div>
           <p class="why-fine">TT-1 is team volume with the strongest team removed, for qualification only. TT-2 removes two. TT-3 removes three. Removed for qualification is not the same as unpaid.</p>
           <h2 class="section-title" style="margin-top:2.4rem">Growth bonus, from Target 6.</h2>
@@ -1404,6 +1417,60 @@ try { if (window.top !== window.self) window.top.location.replace(window.locatio
   </div>
   <script src="js/vendor/supabase.js?v=2118"></script>
 <script src="js/lead.min.js?v=c4a91e2b70" defer></script>
+<script>
+(function () {
+  var range = document.getElementById("targetRange");
+  var bar = document.getElementById("targetBar");
+  if (!range || !bar) return;
+  var drag = false;
+  function valueFromX(x) {
+    var rect = bar.getBoundingClientRect();
+    var ratio = (x - rect.left) / Math.max(rect.width, 1);
+    if (ratio < 0) ratio = 0;
+    if (ratio > 0.999) ratio = 0.999;
+    return Math.floor(ratio * 10) + 1;
+  }
+  function paint() {
+    var n = parseInt(range.value, 10) || 1;
+    var steps = bar.querySelectorAll("[data-target]");
+    for (var i = 0; i < steps.length; i++) {
+      var step = Number(steps[i].getAttribute("data-target"));
+      steps[i].classList.toggle("on", step <= n);
+      steps[i].classList.toggle("current", step === n);
+    }
+    bar.setAttribute("aria-valuenow", String(n));
+  }
+  function setValue(n) {
+    n = Math.max(1, Math.min(10, Number(n) || 1));
+    if (String(range.value) !== String(n)) range.value = String(n);
+    range.dispatchEvent(new Event("input", { bubbles: true }));
+    paint();
+  }
+  bar.addEventListener("pointerdown", function (e) {
+    drag = true;
+    var step = e.target.closest("[data-target]");
+    setValue(step ? step.getAttribute("data-target") : valueFromX(e.clientX));
+    try { if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  bar.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    setValue(valueFromX(e.clientX));
+  });
+  function endDrag() { drag = false; }
+  bar.addEventListener("pointerup", endDrag);
+  bar.addEventListener("pointercancel", endDrag);
+  bar.addEventListener("keydown", function (e) {
+    var n = parseInt(range.value, 10) || 1;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setValue(n + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setValue(n - 1); e.preventDefault(); }
+    if (e.key === "Home") { setValue(1); e.preventDefault(); }
+    if (e.key === "End") { setValue(10); e.preventDefault(); }
+  });
+  range.addEventListener("input", paint);
+  paint();
+})();
+</script>
 <script>
 (function () {
   if (!/[?&]seal=1(?:&|$)/.test(location.search)) return;
