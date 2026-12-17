@@ -336,7 +336,7 @@
         '<p class="demo-kicker">Current guidance</p>' +
         '<h2 class="demo-h1">U.S. launch snapshot</h2>' +
         '<div class="demo-fact"><b>Pre-registration</b><p>The shop is open. The Business Booster is <strong>$39</strong>.</p></div>' +
-        '<div class="demo-fact"><b>Founder packs</b><p>A Founder Bonus Set chosen in step 2 includes a free FRESH Date Set.</p></div>' +
+        '<div class="demo-fact"><b>Founder packs</b><p>A Founder Bonus Set chosen in step 2 is 30% off. You do not need one to enroll.</p></div>' +
         '<div class="demo-fact"><b>Staying active</b><p>A personal order or a customer order once every 12 months.</p></div>' +
         '<p class="demo-lock">Preview of the accordion in Learn. The rest of the cards are in the hub.</p>'
     },
